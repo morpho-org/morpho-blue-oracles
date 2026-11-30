@@ -111,4 +111,4 @@ All audits are stored in the [audits](./audits/)' folder.
 
 ## License
 
-Morpho Blue Oracles are licensed under `GPL-2.0-or-later`, see [`LICENSE`](./LICENSE).
+All files authored for this repository are licensed under `MIT`, see [`LICENSE-MIT`](./LICENSE-MIT). [`ArithmeticLib.sol`](./src/morpho-chainlink/libraries/ArithmeticLib.sol) retains its upstream OpenZeppelin `MIT` license.
