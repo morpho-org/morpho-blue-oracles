@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.5.0;
+pragma solidity >=0.8.2;
 
-import {IERC4626} from "../libraries/VaultLib.sol";
-import {AggregatorV3Interface} from "../libraries/ChainlinkDataFeedLib.sol";
+import {IERC4626} from "./IERC4626.sol";
+import {AggregatorV3Interface} from "./AggregatorV3Interface.sol";
 import {IMorphoChainlinkOracleV2} from "./IMorphoChainlinkOracleV2.sol";
 
 /// @title IMorphoChainlinkOracleV2Factory
