@@ -49,17 +49,7 @@ contract MorphoChainlinkOracleV2 is IMorphoChainlinkOracleV2 {
 
     /* CONSTRUCTOR */
 
-    /// @dev The oracle assumes that:
-    /// - The vaults, if set, are ERC4626-compliant.
-    /// - The feeds, if set, are Chainlink-interface-compliant.
-    /// - Decimals passed as argument are correct.
-    /// - The base vault's sample shares quoted as assets and the base feed prices don't overflow when multiplied.
-    /// - The quote vault's sample shares quoted as assets and the quote feed prices don't overflow when multiplied,
-    ///   and their product is not zero.
-    /// - The final price fits in a uint256.
-    /// - The scale factor is not zero and has enough precision after rounding down.
-    /// @dev The constructor reverts if 36 plus the quote token and feed decimals is less than the sum of the base
-    /// token and feed decimals.
+    /// @dev See `IMorphoChainlinkOracleV2Factory.createMorphoChainlinkOracleV2` for the assumptions.
     /// @param baseVault Base vault. Pass address zero to omit this parameter.
     /// @param baseVaultConversionSample The sample amount of base vault shares used to convert to underlying.
     /// Pass 1 if the base asset is not a vault. Should be chosen such that converting `baseVaultConversionSample` to
@@ -71,13 +61,9 @@ contract MorphoChainlinkOracleV2 is IMorphoChainlinkOracleV2 {
     /// @param quoteVaultConversionSample The sample amount of quote vault shares used to convert to underlying.
     /// Pass 1 if the quote asset is not a vault. Should be chosen such that converting `quoteVaultConversionSample` to
     /// assets has enough precision.
-    /// @dev Properly configured Morpho Blue markets should ensure that price of the oracle cannot change instantly such
-    /// that the new price is less than the old price multiplied by LLTV*LIF. So in particular, vaults that can receive
-    /// donations shouldn't be used as loan/quote assets.
     /// @param quoteFeed1 First quote feed. Pass address zero if the price = 1.
     /// @param quoteFeed2 Second quote feed. Pass address zero if the price = 1.
     /// @param quoteTokenDecimals Decimals of the loan token, or of the quote vault's underlying asset if set.
-    /// @dev If set, the base vault should be the collateral token and the quote vault the loan token.
     constructor(
         IERC4626 baseVault,
         uint256 baseVaultConversionSample,
