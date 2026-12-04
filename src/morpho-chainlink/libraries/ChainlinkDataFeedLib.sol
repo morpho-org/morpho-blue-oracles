@@ -10,7 +10,7 @@ import {ErrorsLib} from "./ErrorsLib.sol";
 /// @custom:contact security@morpho.org
 /// @notice Library exposing functions to interact with a Chainlink-compliant feed.
 library ChainlinkDataFeedLib {
-    /// @dev Performs safety checks and returns the latest price of a `feed`.
+    /// @dev Returns the latest price of a `feed`. Reverts on a negative answer and accepts zero.
     /// @dev When `feed` is the address zero, returns 1.
     /// @dev Notes on safety checks:
     /// - Using oracles on L2s assumes that the liveness risks are acceptable, there is no additional safety check.
