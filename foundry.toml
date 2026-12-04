@@ -36,11 +36,15 @@ exclude_lints = [
     "uninitialized-local",
     "unsafe-cheatcode",
     "unused-return",
-    # Those exclusions are added to not add inline lint suppressors in the following contracts: MorphoChainlinkOracleV2, MorphoChainlinkOracleV2Factory, WstEthStEthExchangeRateChainlinkAdapter.
+    # These exclusions avoid inline suppressors in the following source files.
+    # IMorphoChainlinkOracleV2Factory.sol
     "event-fields",
+    # AggregatorV3Interface.sol and MinimalAggregatorV3Interface.sol
     "interface-file-naming",
     "interface-naming",
+    # WstEthStEthExchangeRateChainlinkAdapter.sol
     "screaming-snake-case-const",
+    # ChainlinkDataFeedLib.sol and WstEthStEthExchangeRateChainlinkAdapter.sol
     "unsafe-typecast",
 ]
 
