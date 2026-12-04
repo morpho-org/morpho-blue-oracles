@@ -153,8 +153,8 @@ contract MorphoChainlinkOracleV2Test is Test {
         );
         // DAI has 12 more decimals than USDC.
         uint256 expectedPrice = 10 ** (36 + 12);
-        // Admit a 50% interest gain before breaking this test.
-        uint256 deviation = 0.33 ether;
+        // Allow a 50% gain in the quote vault, which reduces the oracle price by one third.
+        uint256 deviation = 0.334 ether;
         assertApproxEqRel(oracle.price(), expectedPrice, deviation);
     }
 
@@ -184,8 +184,12 @@ contract MorphoChainlinkOracleV2Test is Test {
         vaultConversionSample = bound(vaultConversionSample, 2, type(uint256).max);
 
         vm.expectRevert(bytes(ErrorsLib.VAULT_CONVERSION_SAMPLE_IS_NOT_ONE));
-        new MorphoChainlinkOracleV2(vaultZero, 0, daiEthFeed, feedZero, 18, vaultZero, 1, usdcEthFeed, feedZero, 6);
+        new MorphoChainlinkOracleV2(
+            vaultZero, vaultConversionSample, daiEthFeed, feedZero, 18, vaultZero, 1, usdcEthFeed, feedZero, 6
+        );
         vm.expectRevert(bytes(ErrorsLib.VAULT_CONVERSION_SAMPLE_IS_NOT_ONE));
-        new MorphoChainlinkOracleV2(vaultZero, 1, daiEthFeed, feedZero, 18, vaultZero, 0, usdcEthFeed, feedZero, 6);
+        new MorphoChainlinkOracleV2(
+            vaultZero, 1, daiEthFeed, feedZero, 18, vaultZero, vaultConversionSample, usdcEthFeed, feedZero, 6
+        );
     }
 }

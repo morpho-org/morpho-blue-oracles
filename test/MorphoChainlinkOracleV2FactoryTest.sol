@@ -9,6 +9,8 @@ import {ChainlinkDataFeedLib} from "../src/morpho-chainlink/libraries/ChainlinkD
 contract MorphoChainlinkOracleV2FactoryTest is Test {
     using ChainlinkDataFeedLib for AggregatorV3Interface;
 
+    event CreateMorphoChainlinkOracleV2(address caller, address oracle);
+
     MorphoChainlinkOracleV2Factory factory;
 
     function setUp() public {
@@ -25,8 +27,8 @@ contract MorphoChainlinkOracleV2FactoryTest is Test {
 
         assertFalse(factory.isMorphoChainlinkOracleV2(expectedAddress), "isChainlinkOracle");
 
-        // vm.expectEmit(address(factory));
-        // emit IMorphoChainlinkOracleV2Factory.CreateMorphoChainlinkOracleV2(address(this), expectedAddress);
+        vm.expectEmit(address(factory));
+        emit CreateMorphoChainlinkOracleV2(address(this), expectedAddress);
         IMorphoChainlinkOracleV2 oracle = factory.createMorphoChainlinkOracleV2(
             sDaiVault, 1e18, daiEthFeed, feedZero, 18, vaultZero, 1, usdcEthFeed, feedZero, 6, salt
         );
@@ -57,8 +59,8 @@ contract MorphoChainlinkOracleV2FactoryTest is Test {
 
         assertFalse(factory.isMorphoChainlinkOracleV2(expectedAddress), "isChainlinkOracle");
 
-        // vm.expectEmit(address(factory));
-        // emit IMorphoChainlinkOracleV2Factory.CreateMorphoChainlinkOracleV2(address(this), expectedAddress);
+        vm.expectEmit(address(factory));
+        emit CreateMorphoChainlinkOracleV2(address(this), expectedAddress);
         IMorphoChainlinkOracleV2 oracle = factory.createMorphoChainlinkOracleV2(
             vaultZero, 1, usdcEthFeed, feedZero, 6, sDaiVault, 1e18, daiEthFeed, feedZero, 18, salt
         );
