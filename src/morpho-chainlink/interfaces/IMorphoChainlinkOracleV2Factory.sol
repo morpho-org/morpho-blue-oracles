@@ -47,7 +47,7 @@ interface IMorphoChainlinkOracleV2Factory {
     /// @param quoteFeed2 Second quote feed. Pass address zero if the price = 1.
     /// @param quoteTokenDecimals Decimals of the loan token, or of the quote vault's underlying asset if set.
     /// @param salt The salt to use for the CREATE2.
-    /// @dev If set, the base vault shares should be the collateral token and the quote vault shares the loan token.
+    /// @dev If set, the base vault should be the collateral token and the quote vault the loan token.
     function createMorphoChainlinkOracleV2(
         IERC4626 baseVault,
         uint256 baseVaultConversionSample,

@@ -77,7 +77,7 @@ contract MorphoChainlinkOracleV2 is IMorphoChainlinkOracleV2 {
     /// @param quoteFeed1 First quote feed. Pass address zero if the price = 1.
     /// @param quoteFeed2 Second quote feed. Pass address zero if the price = 1.
     /// @param quoteTokenDecimals Decimals of the loan token, or of the quote vault's underlying asset if set.
-    /// @dev If set, the base vault shares should be the collateral token and the quote vault shares the loan token.
+    /// @dev If set, the base vault should be the collateral token and the quote vault the loan token.
     constructor(
         IERC4626 baseVault,
         uint256 baseVaultConversionSample,
