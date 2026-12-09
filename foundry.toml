@@ -2,7 +2,6 @@
 ignored_error_codes_from = [["test", ["code-size", "init-code-size"]]]
 ignored_warnings_from = ["lib"]
 auto_detect_remappings = false
-remappings = ["ds-test/=lib/forge-std/lib/ds-test/src/"]
 via_ir = true
 optimizer = true
 optimizer_runs = 999999
