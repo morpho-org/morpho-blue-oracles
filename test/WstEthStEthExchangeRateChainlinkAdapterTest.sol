@@ -20,15 +20,15 @@ contract WstEthStEthExchangeRateChainlinkAdapterTest is Test {
         );
     }
 
-    function testDecimals() public {
+    function testDecimals() public view {
         assertEq(adapter.decimals(), uint8(18));
     }
 
-    function testDescription() public {
+    function testDescription() public view {
         assertEq(adapter.description(), "wstETH/stETH exchange rate");
     }
 
-    function testLatestRoundData() public {
+    function testLatestRoundData() public view {
         (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound) =
             adapter.latestRoundData();
         assertEq(roundId, 0);
@@ -38,13 +38,13 @@ contract WstEthStEthExchangeRateChainlinkAdapterTest is Test {
         assertEq(answeredInRound, 0);
     }
 
-    function testLatestRoundDataBounds() public {
+    function testLatestRoundDataBounds() public view {
         (, int256 answer,,,) = adapter.latestRoundData();
         assertGe(uint256(answer), 1154690031824824994); // Exchange rate queried at block 19070943
         assertLe(uint256(answer), 1.5e18); // Max bounds of the exchange rate. Should work for a long enough time.
     }
 
-    function testOracleWstEthStEthExchangeRate() public {
+    function testOracleWstEthStEthExchangeRate() public view {
         (, int256 expectedPrice,,,) = adapter.latestRoundData();
         assertEq(morphoOracle.price(), uint256(expectedPrice) * 10 ** (36 + 18 - 18 - 18));
     }

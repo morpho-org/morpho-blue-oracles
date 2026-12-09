@@ -1,6 +1,6 @@
 {
   "lib/forge-std": {
-    "rev": "74cfb77e308dd188d2f58864aaf44963ae6b88b1"
+    "rev": "0844d7e1fc5e60d77b68e469bff60265f236c398"
   },
   "lib/morpho-blue": {
     "rev": "e9df9fba6288dec1323ad10d57e915f9089098ec"
