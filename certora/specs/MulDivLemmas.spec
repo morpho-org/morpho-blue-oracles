@@ -50,8 +50,8 @@ rule twosNeverReverts(env e, uint256 d) {
 
 /// shift
 
-// Check the real shift block using disjoint digits and explicit division witnesses.
-rule shiftWord(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
+// Check that shifting the two-limb number returns the low word of its quotient by t.
+rule shiftCorrect(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
     require wordShiftPre(t, flipped), "assumption";
     require flipped == 0 || (flipped & assert_uint256(flipped - 1)) == 0, "assumption";
 
@@ -64,6 +64,7 @@ rule shiftWord(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
     assert result == (assert_uint256(lo / t) | high), "hint";
     mathint u = max_uint256 / t + 1;
     assert B() == u * t, "hint";
+    assert u == B() / t, "hint";
     assert lo / t < u, "hint";
     mathint q = hi / t;
     mathint r = hi % t;
@@ -82,33 +83,8 @@ rule shiftWord(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
     }
     assert lo / t + high < B(), "hint";
 
-    assert result == lo / t + high;
-}
+    assert result == lo / t + high, "hint";
 
-// Check shift reconstruction and no-wrap arithmetic without bitwise operations or axioms.
-rule shiftArithmetic(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
-    require wordShiftPre(t, flipped), "assumption";
-
-    mathint u = max_uint256 / t + 1;
-    assert B() == u * t, "hint";
-    assert u == B() / t, "hint";
-    assert lo / t < u, "hint";
-    mathint q = hi / t;
-    mathint r = hi % t;
-    assert hi == q * t + r, "hint";
-    assert hi * u == q * B() + r * u, "hint";
-    assert r * u < B(), "hint";
-    assert (hi * u) % B() == r * u, "hint";
-    if (t == 1) {
-        assert flipped == 0, "hint";
-        assert (hi * flipped) % B() == r * u, "hint";
-    } else {
-        assert flipped == u, "hint";
-        assert max_uint256 % flipped == flipped - 1, "hint";
-        assert (hi * flipped) % B() == r * u, "hint";
-    }
-    assert ((hi * flipped) % B()) % u == 0, "hint";
-    assert lo / t + (hi * flipped) % B() < B(), "hint";
     mathint lowQ = lo / t;
     mathint lowR = lo % t;
     assert lo == lowQ * t + lowR, "hint";
@@ -116,7 +92,7 @@ rule shiftArithmetic(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
     assert (hi * B() + lo) / t == hi * u + lowQ, "hint";
     assert (hi * u + lowQ) % B() == r * u + lowQ, "hint";
 
-    assert lo / t + (hi * flipped) % B() == ((hi * B() + lo) / t) % B();
+    assert result == ((hi * B() + lo) / t) % B();
 }
 
 // Check the shift block never reverts with zero message value.
@@ -168,14 +144,7 @@ rule newtonCorrect(uint256 d, uint256 inv, uint256 p) {
     assert m > 1, "hint";
     assert B() == bq * m, "hint";
     mathint q = -k * k - wrap * bq;
-    mathint x = d * next;
-    assert x == 1 + q * m, "hint";
-    mathint r = x % m;
-    mathint rq = (x - r) / m;
-    assert x == rq * m + r, "hint";
-    assert 0 <= r && r < m, "hint";
-    assert (q - rq) * m == r - 1, "hint";
-    assert q - rq == 0, "hint";
+    assert d * next == 1 + q * m, "hint";
 
     assert (d * next) % (p * p) == 1;
 }
