@@ -156,20 +156,20 @@ rule newtonNeverReverts(env e, uint256 d, uint256 inv, uint256 p) {
 }
 
 // Check inverse cancellation for the word modulus using integer division witnesses.
-rule finalProductCancelInverse(mathint d, mathint q, mathint inv) {
-    require d >= 0 && q >= 0 && inv >= 0, "assumption";
-    require (d * inv) % B() == 1, "assumption";
+rule finalProductCancelInverse(mathint d, mathint quotient, mathint next) {
+    require d >= 0 && quotient >= 0 && next >= 0, "assumption";
+    require (d * next) % B() == 1, "assumption";
 
-    mathint k = (d * inv - 1) / B();
-    assert d * inv == 1 + k * B(), "hint";
-    mathint p = (d * q) % B();
-    mathint w = (d * q - p) / B();
-    assert d * q == p + w * B(), "hint";
-    mathint qr = q % B();
-    mathint qw = (q - qr) / B();
-    assert q == qr + qw * B(), "hint";
-    assert p * inv == q + B() * (q * k - w * inv), "hint";
-    assert p * inv == qr + B() * (qw + q * k - w * inv), "hint";
+    mathint k = (d * next - 1) / B();
+    assert d * next == 1 + k * B(), "hint";
+    mathint p = (d * quotient) % B();
+    mathint w = (d * quotient - p) / B();
+    assert d * quotient == p + w * B(), "hint";
+    mathint qr = quotient % B();
+    mathint qw = (quotient - qr) / B();
+    assert quotient == qr + qw * B(), "hint";
+    assert p * next == quotient + B() * (quotient * k - w * next), "hint";
+    assert p * next == qr + B() * (qw + quotient * k - w * next), "hint";
 
-    assert (((d * q) % B()) * inv) % B() == q % B();
+    assert (((d * quotient) % B()) * next) % B() == quotient % B();
 }
