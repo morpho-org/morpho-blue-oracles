@@ -26,7 +26,7 @@ contract MulDivHarness {
             (denominator, twosFactor, flipped) = twos(denominator);
             prod0 = shift(prod1, prod0, twosFactor, flipped);
             uint256 inv = inverse(denominator);
-            return finalProduct(prod0, inv);
+            return prod0 * inv;
         }
     }
 
@@ -91,12 +91,6 @@ contract MulDivHarness {
     function newton(uint256 denominator, uint256 inverse_, uint256) public pure returns (uint256) {
         unchecked {
             return inverse_ * (2 - denominator * inverse_);
-        }
-    }
-
-    function finalProduct(uint256 prod0, uint256 inverse_) public pure returns (uint256) {
-        unchecked {
-            return prod0 * inverse_;
         }
     }
 }

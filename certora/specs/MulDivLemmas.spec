@@ -57,10 +57,9 @@ rule shiftCorrect(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
 
     require flipped > 0 && (flipped & assert_uint256(flipped - 1)) == 0 && assert_uint256(lo / t) < flipped && assert_uint256((hi * flipped) % B()) % flipped == 0 => (assert_uint256(lo / t) | assert_uint256((hi * flipped) % B())) == assert_uint256(lo / t) + assert_uint256((hi * flipped) % B()), "BitsLemmas.shiftDisjointOr(lo/t, (hi * flipped) % B, flipped)";
 
-    uint256 high = finalProduct(hi, flipped);
+    uint256 high = assert_uint256((hi * flipped) % B());
     uint256 result = shift(hi, lo, t, flipped);
 
-    assert high == (hi * flipped) % B(), "hint";
     assert result == (assert_uint256(lo / t) | high), "hint";
     mathint u = max_uint256 / t + 1;
     assert B() == u * t, "hint";
@@ -156,15 +155,6 @@ rule newtonNeverReverts(env e, uint256 d, uint256 inv, uint256 p) {
     assert !lastReverted;
 }
 
-/// finalProduct
-
-// Check the final unchecked multiplication returns the low word of the exact product.
-rule finalProductCorrect(uint256 lo, uint256 inv) {
-    uint256 result = finalProduct(lo, inv);
-
-    assert result == (lo * inv) % B();
-}
-
 // Check inverse cancellation for the word modulus using integer division witnesses.
 rule finalProductCancelInverse(mathint d, mathint q, mathint inv) {
     require d >= 0 && q >= 0 && inv >= 0, "assumption";
@@ -182,11 +172,4 @@ rule finalProductCancelInverse(mathint d, mathint q, mathint inv) {
     assert p * inv == qr + B() * (qw + q * k - w * inv), "hint";
 
     assert (((d * q) % B()) * inv) % B() == q % B();
-}
-
-// Check the final product never reverts with zero message value.
-rule finalProductNeverReverts(env e, uint256 lo, uint256 inv) {
-    require e.msg.value == 0, "assume no msg.value";
-    finalProduct@withrevert(e, lo, inv);
-    assert !lastReverted;
 }
