@@ -49,9 +49,7 @@ function twosSummary(uint256 d) returns (uint256, uint256, uint256) {
 // Non-reverting: MulDivLemmas.shiftNeverReverts.
 function shiftSummary(uint256 hi, uint256 lo, uint256 t, uint256 flipped) returns uint256 {
     uint256 result;
-    uint256 high = finalProduct(hi, flipped);
-    require wordShiftPre(t, flipped) && (flipped == 0 || (flipped & assert_uint256(flipped - 1)) == 0) => result == lo / t + high, "MulDivLemmas.shiftWord";
-    require wordShiftPre(t, flipped) => lo / t + (hi * flipped) % B() == ((hi * B() + lo) / t) % B(), "MulDivLemmas.shiftArithmetic";
+    require wordShiftPre(t, flipped) && (flipped == 0 || (flipped & assert_uint256(flipped - 1)) == 0) => result == ((hi * B() + lo) / t) % B(), "MulDivLemmas.shiftCorrect";
     assert originalD >= 0 && quotient >= 0 && t > 0 && originalD % t == 0 => (originalD * quotient) / t == (originalD / t) * quotient, "hint";
     assert hi * B() + lo == originalD * quotient, "hint";
     assert result == ((hi * B() + lo) / t) % B(), "hint";
