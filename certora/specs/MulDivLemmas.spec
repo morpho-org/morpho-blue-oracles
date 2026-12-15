@@ -55,16 +55,17 @@ rule shiftCorrect(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
     require wordShiftPre(t, flipped), "assumption";
     require flipped == 0 || (flipped & assert_uint256(flipped - 1)) == 0, "assumption";
 
-    require flipped > 0 && (flipped & assert_uint256(flipped - 1)) == 0 && assert_uint256(lo / t) < flipped && assert_uint256((hi * flipped) % B()) % flipped == 0 => (assert_uint256(lo / t) | assert_uint256((hi * flipped) % B())) == assert_uint256(lo / t) + assert_uint256((hi * flipped) % B()), "BitsLemmas.shiftDisjointOr(lo/t, (hi * flipped) % B, flipped)";
-
+    uint256 low = assert_uint256(lo / t);
     uint256 high = assert_uint256((hi * flipped) % B());
+    require flipped > 0 && (flipped & assert_uint256(flipped - 1)) == 0 && low < flipped && high % flipped == 0 => (low | high) == low + high, "BitsLemmas.shiftDisjointOr(low, high, flipped)";
+
     uint256 result = shift(hi, lo, t, flipped);
 
-    assert result == (assert_uint256(lo / t) | high), "hint";
+    assert result == (low | high), "hint";
     mathint u = max_uint256 / t + 1;
     assert B() == u * t, "hint";
     assert u == B() / t, "hint";
-    assert lo / t < u, "hint";
+    assert low < u, "hint";
     mathint q = hi / t;
     mathint r = hi % t;
     assert hi == q * t + r, "hint";
@@ -80,16 +81,15 @@ rule shiftCorrect(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
         assert high == r * u, "hint";
         assert high % flipped == 0, "hint";
     }
-    assert lo / t + high < B(), "hint";
+    assert low + high < B(), "hint";
 
-    assert result == lo / t + high, "hint";
+    assert result == low + high, "hint";
 
-    mathint lowQ = lo / t;
     mathint lowR = lo % t;
-    assert lo == lowQ * t + lowR, "hint";
-    assert hi * B() + lo == (hi * u + lowQ) * t + lowR, "hint";
-    assert (hi * B() + lo) / t == hi * u + lowQ, "hint";
-    assert (hi * u + lowQ) % B() == r * u + lowQ, "hint";
+    assert lo == low * t + lowR, "hint";
+    assert hi * B() + lo == (hi * u + low) * t + lowR, "hint";
+    assert (hi * B() + lo) / t == hi * u + low, "hint";
+    assert (hi * u + low) % B() == r * u + low, "hint";
 
     assert result == ((hi * B() + lo) / t) % B();
 }
