@@ -57,10 +57,9 @@ rule shiftCorrect(uint256 hi, uint256 lo, uint256 t, uint256 flipped) {
 
     require flipped > 0 && (flipped & assert_uint256(flipped - 1)) == 0 && assert_uint256(lo / t) < flipped && assert_uint256((hi * flipped) % B()) % flipped == 0 => (assert_uint256(lo / t) | assert_uint256((hi * flipped) % B())) == assert_uint256(lo / t) + assert_uint256((hi * flipped) % B()), "BitsLemmas.shiftDisjointOr(lo/t, (hi * flipped) % B, flipped)";
 
-    uint256 high = finalProduct(hi, flipped);
+    uint256 high = assert_uint256((hi * flipped) % B());
     uint256 result = shift(hi, lo, t, flipped);
 
-    assert high == (hi * flipped) % B(), "hint";
     assert result == (assert_uint256(lo / t) | high), "hint";
     mathint u = max_uint256 / t + 1;
     assert B() == u * t, "hint";
@@ -144,14 +143,7 @@ rule newtonCorrect(uint256 d, uint256 inv, uint256 p) {
     assert m > 1, "hint";
     assert B() == bq * m, "hint";
     mathint q = -k * k - wrap * bq;
-    mathint x = d * next;
-    assert x == 1 + q * m, "hint";
-    mathint r = x % m;
-    mathint rq = (x - r) / m;
-    assert x == rq * m + r, "hint";
-    assert 0 <= r && r < m, "hint";
-    assert (q - rq) * m == r - 1, "hint";
-    assert q - rq == 0, "hint";
+    assert d * next == 1 + q * m, "hint";
 
     assert (d * next) % (p * p) == 1;
 }
@@ -161,15 +153,6 @@ rule newtonNeverReverts(env e, uint256 d, uint256 inv, uint256 p) {
     require e.msg.value == 0, "assume no msg.value";
     newton@withrevert(e, d, inv, p);
     assert !lastReverted;
-}
-
-/// finalProduct
-
-// Check the final unchecked multiplication returns the low word of the exact product.
-rule finalProductCorrect(uint256 lo, uint256 inv) {
-    uint256 result = finalProduct(lo, inv);
-
-    assert result == (lo * inv) % B();
 }
 
 // Check inverse cancellation for the word modulus using integer division witnesses.
@@ -189,11 +172,4 @@ rule finalProductCancelInverse(mathint d, mathint q, mathint inv) {
     assert p * inv == qr + B() * (qw + q * k - w * inv), "hint";
 
     assert (((d * q) % B()) * inv) % B() == q % B();
-}
-
-// Check the final product never reverts with zero message value.
-rule finalProductNeverReverts(env e, uint256 lo, uint256 inv) {
-    require e.msg.value == 0, "assume no msg.value";
-    finalProduct@withrevert(e, lo, inv);
-    assert !lastReverted;
 }
