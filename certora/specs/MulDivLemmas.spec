@@ -144,14 +144,7 @@ rule newtonCorrect(uint256 d, uint256 inv, uint256 p) {
     assert m > 1, "hint";
     assert B() == bq * m, "hint";
     mathint q = -k * k - wrap * bq;
-    mathint x = d * next;
-    assert x == 1 + q * m, "hint";
-    mathint r = x % m;
-    mathint rq = (x - r) / m;
-    assert x == rq * m + r, "hint";
-    assert 0 <= r && r < m, "hint";
-    assert (q - rq) * m == r - 1, "hint";
-    assert q - rq == 0, "hint";
+    assert d * next == 1 + q * m, "hint";
 
     assert (d * next) % (p * p) == 1;
 }
