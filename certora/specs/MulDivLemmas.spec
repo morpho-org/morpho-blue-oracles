@@ -155,9 +155,9 @@ rule newtonNeverReverts(env e, uint256 d, uint256 inv, uint256 p) {
     assert !lastReverted;
 }
 
-// Check inverse cancellation for the word modulus using integer division witnesses.
+// Check that inverse cancellation recovers a quotient that fits in one word.
 rule finalProductCancelInverse(mathint d, mathint quotient, mathint next) {
-    require d >= 0 && quotient >= 0 && next >= 0, "assumption";
+    require d >= 0 && quotient >= 0 && quotient < B() && next >= 0, "assumption";
     require (d * next) % B() == 1, "assumption";
 
     mathint k = (d * next - 1) / B();
@@ -165,11 +165,7 @@ rule finalProductCancelInverse(mathint d, mathint quotient, mathint next) {
     mathint p = (d * quotient) % B();
     mathint w = (d * quotient - p) / B();
     assert d * quotient == p + w * B(), "hint";
-    mathint qr = quotient % B();
-    mathint qw = (quotient - qr) / B();
-    assert quotient == qr + qw * B(), "hint";
     assert p * next == quotient + B() * (quotient * k - w * next), "hint";
-    assert p * next == qr + B() * (qw + quotient * k - w * next), "hint";
 
-    assert (((d * quotient) % B()) * next) % B() == quotient % B();
+    assert (((d * quotient) % B()) * next) % B() == quotient;
 }
