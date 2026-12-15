@@ -10,7 +10,6 @@ methods {
     function MulDivHarness.shift(uint256 hi, uint256 lo, uint256 t, uint256 flipped) internal returns (uint256) => shiftSummary(hi, lo, t, flipped);
     function MulDivHarness.seed(uint256 d) internal returns (uint256) => seedSummary(d);
     function MulDivHarness.newton(uint256 d, uint256 inv, uint256 p) internal returns (uint256) => newtonSummary(d, inv, p);
-    function MulDivHarness.finalProduct(uint256 lo, uint256 inv) internal returns (uint256) => finalSummary(lo, inv);
 }
 
 persistent ghost mathint originalD;
@@ -41,7 +40,6 @@ function twosSummary(uint256 d) returns (uint256, uint256, uint256) {
     uint256 t;
     uint256 flipped;
     require d > 0 => wordTwosPost(d, odd, t, flipped), "BitsLemmas.twosWord";
-    require d > 0 => flipped == 0 || (flipped & assert_uint256(flipped - 1)) == 0, "BitsLemmas.twosPower";
     oddPart = odd;
     return (odd, t, flipped);
 }
@@ -69,15 +67,8 @@ function seedSummary(uint256 d) returns uint256 {
 function newtonSummary(uint256 d, uint256 inv, uint256 p) returns uint256 {
     uint256 next;
     require p >= 2 && B() % (p * p) == 0 && (d * inv) % p == 1 => (d * next) % (p * p) == 1, "MulDivLemmas.newtonCorrect";
+    require d >= 0 && quotient >= 0 && next >= 0 && (d * next) % B() == 1 => (((d * quotient) % B()) * next) % B() == quotient % B(), "MulDivLemmas.finalProductCancelInverse";
     return next;
-}
-
-// Non-reverting: MulDivLemmas.finalProductNeverReverts.
-function finalSummary(uint256 lo, uint256 inv) returns uint256 {
-    uint256 result;
-    require result == (lo * inv) % B(), "MulDivLemmas.finalProductCorrect";
-    require oddPart >= 0 && quotient >= 0 && inv >= 0 && (oddPart * inv) % B() == 1 => (((oddPart * quotient) % B()) * inv) % B() == quotient % B(), "MulDivLemmas.finalProductCancelInverse";
-    return result;
 }
 
 /// mulDivSteps
