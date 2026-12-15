@@ -16,8 +16,6 @@ persistent ghost mathint originalD;
 
 persistent ghost mathint quotient;
 
-persistent ghost mathint oddPart;
-
 // Non-reverting: MulDivLemmas.productNeverReverts.
 function productSummary(uint256 x, uint256 y) returns (uint256, uint256) {
     uint256 hi;
@@ -40,7 +38,6 @@ function twosSummary(uint256 d) returns (uint256, uint256, uint256) {
     uint256 t;
     uint256 flipped;
     require d > 0 => wordTwosPost(d, odd, t, flipped), "BitsLemmas.twosWord";
-    oddPart = odd;
     return (odd, t, flipped);
 }
 
@@ -51,7 +48,7 @@ function shiftSummary(uint256 hi, uint256 lo, uint256 t, uint256 flipped) return
     assert originalD >= 0 && quotient >= 0 && t > 0 && originalD % t == 0 => (originalD * quotient) / t == (originalD / t) * quotient, "hint";
     assert hi * B() + lo == originalD * quotient, "hint";
     assert result == ((hi * B() + lo) / t) % B(), "hint";
-    assert result == (oddPart * quotient) % B(), "hint";
+    assert result == ((originalD / t) * quotient) % B(), "hint";
     return result;
 }
 
