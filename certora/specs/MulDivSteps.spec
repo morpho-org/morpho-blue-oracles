@@ -67,7 +67,7 @@ function seedSummary(uint256 d) returns uint256 {
 function newtonSummary(uint256 d, uint256 inv, uint256 p) returns uint256 {
     uint256 next;
     require p >= 2 && B() % (p * p) == 0 && (d * inv) % p == 1 => (d * next) % (p * p) == 1, "MulDivLemmas.newtonCorrect";
-    require d >= 0 && quotient >= 0 && next >= 0 && (d * next) % B() == 1 => (((d * quotient) % B()) * next) % B() == quotient % B(), "MulDivLemmas.finalProductCancelInverse";
+    require d >= 0 && quotient >= 0 && quotient < B() && next >= 0 && (d * next) % B() == 1 => (((d * quotient) % B()) * next) % B() == quotient, "MulDivLemmas.finalProductCancelInverse";
     return next;
 }
 
