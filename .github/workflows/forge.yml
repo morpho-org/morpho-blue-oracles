@@ -25,7 +25,7 @@ jobs:
           version: nightly
 
       - name: Run forge fmt
-        run: forge fmt src test --check
+        run: forge fmt src test certora --check
 
   lint:
     permissions:
@@ -41,7 +41,7 @@ jobs:
         with:
           version: nightly
       - name: Run forge lint
-        run: forge lint src test --deny notes
+        run: forge lint src certora test --deny notes
 
   build:
     name: sizes-and-locked

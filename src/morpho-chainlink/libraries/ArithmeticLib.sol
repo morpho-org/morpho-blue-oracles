@@ -76,15 +76,22 @@ library ArithmeticLib {
             // Invert denominator mod 2^256. Now that denominator is an odd number, it has an inverse modulo 2^256 such
             // that denominator * inv = 1 mod 2^256. Compute the inverse by starting with a seed that is correct for
             // four bits. That is, denominator * inv = 1 mod 2^4.
+            // forge-lint: disable-next-line(divide-before-multiply)
             uint256 inverse = (3 * denominator) ^ 2;
 
             // Use the Newton-Raphson iteration to improve the precision. Thanks to Hensel's lifting lemma, this also
             // works in modular arithmetic, doubling the correct bits in each step.
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^8
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^16
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^32
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^64
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^128
+            // forge-lint: disable-next-line(divide-before-multiply)
             inverse *= 2 - denominator * inverse; // inverse mod 2^256
 
             // Because the division is now exact we can divide by multiplying with the modular inverse of denominator.
